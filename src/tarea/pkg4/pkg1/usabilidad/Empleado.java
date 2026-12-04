@@ -82,6 +82,10 @@ public class Empleado {
     static public String[] getNombresCampos() {
         return new String[]{"DNI","Apellidos, nombre","Telefono","Departamento","Tipo Contrato","Fecha Alta"};
     }
+    
+    public String[] getValores() {
+        return new String[] {DNI,nombreApellidos,telefono,departamento,tipoContrato,fechaAlta.toString()};
+    }
 
     @Override
     public String toString() {

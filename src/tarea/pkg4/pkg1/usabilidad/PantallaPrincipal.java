@@ -4,6 +4,7 @@
  */
 package tarea.pkg4.pkg1.usabilidad;
 
+import java.time.LocalDate;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -36,18 +37,34 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tabla = new javax.swing.JTable();
         jMenuBar1 = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
-        jMenu2 = new javax.swing.JMenu();
+        botonALta = new javax.swing.JMenu();
+        botonAlta = new javax.swing.JMenuItem();
+        botonBaja = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        tabla.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {}
+            },
+            new String [] {
+
+            }
+        ));
         jScrollPane1.setViewportView(tabla);
 
-        jMenu1.setText("Dar de alta");
-        jMenuBar1.add(jMenu1);
+        botonALta.setText("Menu");
+        botonALta.addActionListener(this::botonALtaActionPerformed);
 
-        jMenu2.setText("Dar de baja");
-        jMenuBar1.add(jMenu2);
+        botonAlta.setText("Dar de alta");
+        botonAlta.addActionListener(this::botonAltaActionPerformed);
+        botonALta.add(botonAlta);
+
+        botonBaja.setText("Dar de baja");
+        botonBaja.addActionListener(this::botonBajaActionPerformed);
+        botonALta.add(botonBaja);
+
+        jMenuBar1.add(botonALta);
 
         setJMenuBar(jMenuBar1);
 
@@ -64,6 +81,22 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void botonALtaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonALtaActionPerformed
+        // TODO add your handling code here:
+
+    }//GEN-LAST:event_botonALtaActionPerformed
+
+    private void botonBajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonBajaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botonBajaActionPerformed
+
+    private void botonAltaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonAltaActionPerformed
+        // TODO add your handling code here:
+        Formulario formulario = new Formulario(this);
+        formulario.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_botonAltaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -88,11 +121,13 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new PantallaPrincipal().setVisible(true));
+
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu botonALta;
+    private javax.swing.JMenuItem botonAlta;
+    private javax.swing.JMenuItem botonBaja;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tabla;
